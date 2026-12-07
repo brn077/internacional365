@@ -63,6 +63,7 @@ body{display:flex;align-items:center;justify-content:center}
 footer{position:absolute;z-index:4;left:0;right:0;bottom:0;min-height:calc(var(--u)*18);padding:calc(var(--u)*2.3) calc(var(--u)*4) calc(var(--u)*2);background:rgba(1,14,10,.97);border-top:1px solid rgba(255,255,255,.13)}
 .legal{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*2);font-size:calc(var(--u)*2.05);line-height:1.25;color:#cbd6d0;text-align:left}
 .age{flex:none;padding:calc(var(--u)*.7) calc(var(--u)*1.3);border:1px solid rgba(255,255,255,.55);font-size:calc(var(--u)*2.3);font-weight:900;color:#fff}
+.risk strong{color:var(--gold);font-weight:800;white-space:nowrap}
 .links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:calc(var(--u)*.4) calc(var(--u)*3.1);margin-top:calc(var(--u)*1.5)}
 .links button{border:0;background:none;padding:calc(var(--u)*.6) 0;color:#dce5df;font:inherit;font-size:calc(var(--u)*2.3);font-weight:750;cursor:pointer}
 .links button:hover{color:var(--lime)}
@@ -104,9 +105,9 @@ footer{position:absolute;z-index:4;left:0;right:0;bottom:0;min-height:calc(var(-
    <div class="countdown-clock" aria-live="off"><span id="count-h">--</span><span class="colon">:</span><span id="count-m">--</span><span class="colon">:</span><span id="count-s">--</span></div>
    <div class="countdown-note" id="count-note">Horário de Brasília</div>
   </div>
-  <a class="cta" href="https://365internacional.pro/r/SF5GUR" target="_blank" rel="noopener noreferrer" aria-label="Acessar a plataforma 365 Internacional">ACESSAR AGORA</a>
+  <a class="cta" href="https://365internacional.vip/r/6VZRA7" target="_blank" rel="noopener noreferrer" aria-label="Acessar a plataforma 365 Internacional">ACESSAR AGORA</a>
  </main>
- <p class="risk">A participação envolve risco de perdas financeiras. Bônus limitado a R$ 10. Confira as regras, condições e informações legais antes de participar.</p>
+ <p class="risk">A participação envolve risco de perdas financeiras. Bônus limitado a <strong>R$ 100</strong>. Confira as regras, condições e informações legais antes de participar.</p>
  <footer>
   <div class="legal"><span class="age">18+</span><span>Acompanhe as informações dos eventos e consulte os termos e as informações legais da operação.</span></div>
   <nav class="links" aria-label="Links institucionais"><button data-modal="sobre">Sobre</button><button data-modal="informacoes">Informações</button><button data-modal="contato">Contato</button><button data-modal="termos">Termos</button><button data-modal="privacidade">Privacidade</button><button data-modal="diretrizes">Diretrizes</button></nav>
@@ -142,11 +143,13 @@ const content = {
 const modal = document.getElementById("modal");
 const title = document.getElementById("modal-title");
 const body = document.getElementById("modal-content");
-function openModal(key){const item=content[key];if(!item)return;title.textContent=item[0];body.innerHTML=item[1];modal.classList.add("open")}
+let lastFocus=null;
+function openModal(key){const item=content[key];if(!item)return;lastFocus=document.activeElement;title.textContent=item[0];body.innerHTML=item[1];modal.classList.add("open");modal.querySelector(".close").focus()}
+function closeModal(){if(!modal.classList.contains("open"))return;modal.classList.remove("open");if(lastFocus)lastFocus.focus()}
 document.querySelectorAll("[data-modal]").forEach(el=>el.addEventListener("click",event=>{event.preventDefault();openModal(el.dataset.modal)}));
-document.querySelector(".close").addEventListener("click",()=>modal.classList.remove("open"));
-modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("open")});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("open")});
+document.querySelector(".close").addEventListener("click",closeModal);
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 </script>
 </body>
 </html>
