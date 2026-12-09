@@ -89,7 +89,30 @@ footer{position:absolute;z-index:4;left:0;right:0;bottom:0;min-height:calc(var(-
 .countdown{margin:calc(var(--u)*.9) auto calc(var(--u)*1);padding:calc(var(--u)*1.1) calc(var(--u)*2);}
 .countdown-clock{font-size:calc(var(--u)*7);}
 @media(max-height:720px){.offer h1 strong{font-size:calc(var(--u)*22)}.tagline{margin:calc(var(--u)*1) 0 calc(var(--u)*1.2)}.cta{height:calc(var(--u)*11)}}
+/* Valor máximo do bônus: destaque discreto logo abaixo do 100% */
+.cap-amount{display:inline-flex;align-items:baseline;gap:calc(var(--u)*1.2);margin-top:calc(var(--u)*1.2);padding:calc(var(--u)*.9) calc(var(--u)*3);border:1px solid rgba(255,213,46,.45);border-radius:999px;background:rgba(255,213,46,.08);color:#f3f7f4;font-size:calc(var(--u)*2.9);font-weight:700;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 0 calc(var(--u)*3) rgba(255,213,46,.12)}
+.cap-amount b{font-family:'Barlow Condensed',Impact,sans-serif;font-size:calc(var(--u)*4.6);font-weight:900;letter-spacing:.02em;color:var(--gold)}
+.cap-amount + .tagline{margin-top:calc(var(--u)*1.8)}
+@media(max-height:720px){.cap-amount{margin-top:calc(var(--u)*.8);padding:calc(var(--u)*.6) calc(var(--u)*2.6)}.cap-amount + .tagline{margin-top:calc(var(--u)*1.2)}}
 </style>
+<!-- Meta Pixel: dispara PageView, ViewContent e CliqueCTA para os 8 pixels -->
+<script>
+(function(){
+  var PIXELS={
+    "1":"1162625346173263","2":"1178021558116654","3":"3879424878874708","4":"1332466382338705",
+    "5":"1453542276396081","6":"2349572132495409","7":"1770609587359670","8":"1158844263463908"
+  };
+  var ids=Object.keys(PIXELS).map(function(k){return PIXELS[k];});
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  ids.forEach(function(id){fbq('init',id);});
+  fbq('track','PageView');
+  fbq('track','ViewContent');
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a.cta');
+    if(a){fbq('trackCustom','CliqueCTA');}
+  },true);
+})();
+</script>
 </head>
 <body>
 <div class="stage">
@@ -98,15 +121,16 @@ footer{position:absolute;z-index:4;left:0;right:0;bottom:0;min-height:calc(var(-
  <main class="offer">
   <div class="kicker">Bônus de 100% no depósito</div>
   <h1>Bônus de<strong>100%</strong></h1>
+  <div class="cap-amount">até <b>R$&nbsp;100</b></div>
   <p class="tagline">Seu primeiro passo merece <em>uma recepção especial.</em></p>
   <div class="countdown" id="countdown" role="timer" aria-label="Tempo restante do contador">
    <div class="countdown-title">Condições de hoje válidas até 23h59</div>
    <div class="countdown-clock" aria-live="off"><span id="count-h">--</span><span class="colon">:</span><span id="count-m">--</span><span class="colon">:</span><span id="count-s">--</span></div>
    <div class="countdown-note" id="count-note">Horário de Brasília</div>
   </div>
-  <a class="cta" href="https://365internacional.vip/r/6VZRA7" target="_blank" rel="noopener noreferrer" aria-label="Acessar a plataforma 365 Internacional">ACESSAR AGORA</a>
+  <a class="cta" href="https://365internacional.pro/r/SF5GUR" target="_blank" rel="noopener noreferrer" aria-label="Acessar a plataforma 365 Internacional">ACESSAR AGORA</a>
  </main>
- <p class="risk">A participação envolve risco de perdas financeiras. Bônus limitado a R$ 10. Confira as regras, condições e informações legais antes de participar.</p>
+ <p class="risk">A participação envolve risco de perdas financeiras. Bônus limitado a R$ 100. Confira as regras, condições e informações legais antes de participar.</p>
  <footer>
   <div class="legal"><span class="age">18+</span><span>Acompanhe as informações dos eventos e consulte os termos e as informações legais da operação.</span></div>
   <nav class="links" aria-label="Links institucionais"><button data-modal="sobre">Sobre</button><button data-modal="informacoes">Informações</button><button data-modal="contato">Contato</button><button data-modal="termos">Termos</button><button data-modal="privacidade">Privacidade</button><button data-modal="diretrizes">Diretrizes</button></nav>
