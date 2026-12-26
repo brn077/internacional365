@@ -95,24 +95,28 @@ footer{position:absolute;z-index:4;left:0;right:0;bottom:0;min-height:calc(var(-
 .cap-amount + .tagline{margin-top:calc(var(--u)*1.8)}
 @media(max-height:720px){.cap-amount{margin-top:calc(var(--u)*.8);padding:calc(var(--u)*.6) calc(var(--u)*2.6)}.cap-amount + .tagline{margin-top:calc(var(--u)*1.2)}}
 </style>
-<!-- Meta Pixel: dispara PageView, ViewContent e CliqueCTA para os 8 pixels -->
+<!-- Meta Pixel Code -->
 <script>
-(function(){
-  var PIXELS={
-    "1":"1162625346173263","2":"1178021558116654","3":"3879424878874708","4":"1332466382338705",
-    "5":"1453542276396081","6":"2349572132495409","7":"1770609587359670","8":"1158844263463908"
-  };
-  var ids=Object.keys(PIXELS).map(function(k){return PIXELS[k];});
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-  ids.forEach(function(id){fbq('init',id);});
-  fbq('track','PageView');
-  fbq('track','ViewContent');
-  document.addEventListener('click',function(ev){
-    var a=ev.target.closest&&ev.target.closest('a.cta');
-    if(a){fbq('trackCustom','CliqueCTA');}
-  },true);
-})();
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1464934352291512');
+fbq('track', 'PageView');
+fbq('track', 'ViewContent');
+document.addEventListener('click',function(ev){
+  var a=ev.target.closest&&ev.target.closest('a.cta');
+  if(a){fbq('trackCustom','CliqueCTA');}
+},true);
 </script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1464934352291512&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <div class="stage">
